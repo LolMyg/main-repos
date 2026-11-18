@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- Обязательный мета-тег для адаптивности -->
-    <meta name="viewport" content="width=device-width, initialscale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -29,22 +29,34 @@
     <main class="dashboard__main main-content">
         <h1 class="main-content__title">Мои задачи</h1>
 
-        <!-- Сетка карточек -->
-        <div class="cards-grid">
+        <div class="kanban">
 
-            <!-- Карточка 1 (Блок task-card) -->
-            <article class="task-card">
-                <h2 class="task-card__title">Сделать лабораторную</h2>
-                <p class="task-card__desc">По предмету ИТ и Программирование</p>
-                <button class="task-card__btn">Выполнено</button>
-            </article>
+            <section class="kanban__column">
+                <h2 class="kanban__title">To Do</h2>
+                <div class="kanban__cards">
+                    <article class="task-card">
+                        <p>купить хлеб</p>
+                    </article>
+                </div>
+            </section>
 
-            <!-- Карточка 2 -->
-            <article class="task-card">
-                <h2 class="task-card__title">Купить продукты</h2>
-                <p class="task-card__desc">Хлеб, молоко, яйца</p>
-                <button class="task-card__btn">Выполнено</button>
-            </article>
+            <section class="kanban__column">
+                <h2 class="kanban__title">In Progress</h2>
+                <div class="kanban__cards">
+                    <article class="task-card">
+                        <p>Лабораторная работа по frontend</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="kanban__column">
+                <h2 class="kanban__title">Done</h2>
+                <div class="kanban__cards">
+                    <article class="task-card">
+                        <p>Лабораторная работа по ИТИП</p>
+                    </article>
+                </div>
+            </section>
 
         </div>
     </main>
