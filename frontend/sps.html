@@ -51,16 +51,175 @@
             </section>
 
             <section>
-                <h2>Компоненты</h2>
+                <h2>Реестр компонентов</h2>
                 <article>
-                    <ul>
-                        <li>RPA-роботы (Robotic Process Automation) — программные боты, которые выполняют повторяющиеся операции в интерфейсах бизнес-систем: заполняют формы, переносят данные, формируют документы.</li>
-                        <li>Low-code платформа роботизации — визуальная среда, где сценарии автоматизации собираются из готовых блоков: без написания кода, с возможностью быстро менять логику.</li>
-                        <li>ИИ-модели обработки данных — модели распознавания текста, классификации обращений, извлечения сущностей из документов, прогнозирования.</li>
-                        <li>Оркестратор роботов — центральный компонент, который распределяет задачи между роботами, следит за их состоянием и перезапускает при сбоях.</li>
-                        <li>Интеграционный слой — коннекторы к CRM, ERP, базам данных и внешним API: робот получает данные и передаёт результаты в нужные системы.</li>
-                        <li>Мониторинг и аналитика — панель управления, где видно, сколько задач выполнили роботы, где были ошибки, какова экономия времени.</li>
-                    </ul>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <caption>Компоненты платформы роботизации</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Компонент</th>
+                                    <th scope="col">Назначение</th>
+                                    <th scope="col">Технология</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>RPA-роботы</td>
+                                    <td>Выполнение повторяющихся операций в интерфейсах бизнес-систем</td>
+                                    <td>Robotic Process Automation</td>
+                                </tr>
+                                <tr>
+                                    <td>Low-code платформа</td>
+                                    <td>Визуальная сборка сценариев автоматизации из готовых блоков</td>
+                                    <td>Low-code</td>
+                                </tr>
+                                <tr>
+                                    <td>ИИ-модели обработки данных</td>
+                                    <td>Распознавание текста, классификация обращений, извлечение сущностей</td>
+                                    <td>Machine Learning, NLP</td>
+                                </tr>
+                                <tr>
+                                    <td>Оркестратор роботов</td>
+                                    <td>Распределение задач между роботами, контроль состояния, перезапуск при сбоях</td>
+                                    <td>Оркестрация процессов</td>
+                                </tr>
+                                <tr>
+                                    <td>Интеграционный слой</td>
+                                    <td>Коннекторы к CRM, ERP, базам данных и внешним API</td>
+                                    <td>REST, gRPC, очереди</td>
+                                </tr>
+                                <tr>
+                                    <td>Мониторинг и аналитика</td>
+                                    <td>Панель управления: задачи роботов, ошибки, экономия времени</td>
+                                    <td>BI, дашборды</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section>
+                <h2>Параметры сбора данных</h2>
+                <article>
+                    <form class="config-form" method="post" action="#">
+                        <fieldset>
+                            <legend>Настройки устройства</legend>
+
+                            <label for="device_id">ID устройства (авто):</label>
+                            <input type="text" id="device_id" name="device_id" value="DEV-0042" disabled>
+
+                            <label for="device_name">Название устройства:</label>
+                            <input type="text" id="device_name" name="device_name"
+                                   required minlength="2" maxlength="64"
+                                   placeholder="Например, sensor-01">
+
+                            <label for="sensor_type">Тип датчика:</label>
+                            <select id="sensor_type" name="sensor_type" required>
+                                <option value="" disabled selected>Выберите тип</option>
+                                <option value="temperature">Температура</option>
+                                <option value="pressure">Давление</option>
+                                <option value="voltage">Напряжение</option>
+                                <option value="vibration">Вибрация</option>
+                            </select>
+
+                            <label for="poll_interval">Период опроса (мс):</label>
+                            <input type="number" id="poll_interval" name="poll_interval"
+                                   required min="100" max="60000" step="100" value="1000">
+
+                            <label for="threshold">Порог срабатывания:</label>
+                            <input type="number" id="threshold" name="threshold"
+                                   required min="0" step="0.1" value="80.0">
+
+                            <fieldset>
+                                <legend>Режим работы</legend>
+                                <div class="radio-group">
+                                    <label>
+                                        <input type="radio" name="mode" value="normal" checked required>
+                                        Нормальный
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="mode" value="debug">
+                                        Отладочный
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="mode" value="test">
+                                        Тестовый
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="logging">
+                                Включить логирование
+                            </label>
+
+                            <label for="comment">Комментарий:</label>
+                            <textarea id="comment" name="comment" rows="3"
+                                      maxlength="500"
+                                      placeholder="Дополнительные параметры..."></textarea>
+
+                            <button type="submit">Применить настройки</button>
+                        </fieldset>
+                    </form>
+                </article>
+            </section>
+
+            <section>
+                <h2>Данные телеметрии</h2>
+                <article>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <caption>Последние показания датчиков</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Время</th>
+                                    <th scope="col">Датчик</th>
+                                    <th scope="col">Значение</th>
+                                    <th scope="col">Ед. изм.</th>
+                                    <th scope="col">Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10:00:01</td>
+                                    <td>Температура</td>
+                                    <td>45.2</td>
+                                    <td>°C</td>
+                                    <td class="status-normal">Норма</td>
+                                </tr>
+                                <tr>
+                                    <td>10:00:02</td>
+                                    <td>Давление</td>
+                                    <td>101.3</td>
+                                    <td>кПа</td>
+                                    <td class="status-normal">Норма</td>
+                                </tr>
+                                <tr class="row-alarm">
+                                    <td>10:00:04</td>
+                                    <td>Температура</td>
+                                    <td>87.5</td>
+                                    <td>°C</td>
+                                    <td class="status-alarm">Тревога</td>
+                                </tr>
+                                <tr>
+                                    <td>10:00:06</td>
+                                    <td>Напряжение</td>
+                                    <td>220.1</td>
+                                    <td>В</td>
+                                    <td class="status-normal">Норма</td>
+                                </tr>
+                                <tr class="row-alarm">
+                                    <td>10:00:08</td>
+                                    <td>Вибрация</td>
+                                    <td>12.4</td>
+                                    <td>мм/с</td>
+                                    <td class="status-alarm">Тревога</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </article>
             </section>
 

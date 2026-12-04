@@ -14,7 +14,7 @@
         <header>
             <button class="burger" id="burger">☰</button>
             <div class="logo">
-                <h1>Учебный сайт</h1>
+                <h1>Главная</h1>
             </div>
             <nav>
                 <ul>
@@ -54,11 +54,40 @@
             </section>
 
             <section>
+                <article>
+                    <form method="post" action="#">
+                        <fieldset>
+                            <legend>Подписка на новости</legend>
+                            <label for="subscribe-email">Email:</label>
+                            <input type="email" id="subscribe-email" name="email" required placeholder="example@mail.ru">
+                            <button type="submit">Отправить</button>
+                        </fieldset>
+                    </form>
+                </article>
+            </section>
+
+            <section>
                 <h3>Цитата</h3>
                 <blockquote>
                     <p>Волк волку не волк.</p>
                     <cite>Джейсон Стетхем</cite>
                 </blockquote>
+            </section>
+
+            <section>
+                <article>
+                    <form method="post" action="#">
+                        <fieldset>
+                            <legend>Форма обратной связи</legend>
+                            <label>Имя: <input type="text" name="name" required minlength="2" maxlength="50"></label>
+                            <label>Email: <input type="email" name="email" required></label>
+                            <label>Тема: <input type="text" name="theme" required minlength="3" maxlength="100"></label>
+                            <label>Сообщение: <textarea name="message" required minlength="10" maxlength="200" rows="5"></textarea></label>
+                            <label>Согласие: <input name="consent" type="checkbox" required></label>
+                            <button type="submit">Отправить</button>
+                        </fieldset>
+                    </form>
+                </article>
             </section>
 
         </main>

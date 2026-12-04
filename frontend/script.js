@@ -6,3 +6,11 @@ function burgermenu() {
 }
 
 burger.addEventListener('click', burgermenu);
+
+
+document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        alert('Форма отправлена (демо, без сервера)');
+    });
+});
