@@ -5,7 +5,6 @@
 class Vector {
 	int size = 0;
 	int* arr = new int[size];
-public:
 
 	void resize(int y) { //изменение размера
 		size += y;
@@ -17,27 +16,46 @@ public:
 		arr = newarr;
 	}
 
+public:
+
+	bool test(int index) { return index < size && index >= 0; } //проверка корректности индекса
+
 	void push_back(int x) { resize(1); arr[size - 1] = x; } //добавление элемента в конец
 
-	void pop_back() { resize(-1); } //удаление последнего элемента
+	void pop_back() { //удаление последнего элемента
+		if (size > 0) { resize(-1); return; }
+		std::cout << "нулевой массив";
+		return;
+	} 
 
 	void insert(int el, int index) { //вставить элемент по индексу
-		resize(1);
-		for (int i = size-1; i >= index; i--) {
-			arr[i] = arr[i - 1];
+		if (test(index)) {
+			resize(1);
+			for (int i = size - 1; i >= index; i--) {
+				arr[i] = arr[i - 1];
+			}
+			arr[index] = el;
+			return;
 		}
-		arr[index] = el;
+		std::cout << "некорректный индекс";
+		return;
 	}
 
 	void erase(int index) { //удалить элемент по индексу
-		for (int i = index; i < size; i++) {
-			arr[i] = arr[i + 1];
+		if (index == size - 1) { pop_back(); }
+		if (test(index)) {
+			for (int i = index; i < size; i++) {
+				arr[i] = arr[i + 1];
+			}
+			resize(-1);
+			return;
 		}
-		resize(-1);
+		std::cout << "некорректный индекс";
+		return;
 	}
 
-	int get(int index) { //получить элемент по индексу
-		if (0 <= index && index <= size - 1) { return arr[index]; }
+	int const get(int index) { //получить элемент по индексу
+		if (test(index)) { return arr[index]; }
 		std::cout << "\nнекорректный индекс\n";
 		return 0;
 	}
@@ -66,11 +84,11 @@ int main() {
 	v.pop_back();
 	std::cout << v.getall();
 
-	std::cout << "\nМассив после удаления 4 элемента: \n";
+	std::cout << "\nМассив после вставки 3 элемента: \n";
 	v.insert(33, 3);
 	std::cout << v.getall();
 
-	std::cout << "\nМассив после удаления элемента по индексу: \n";
+	std::cout << "\nМассив после удаления 4 элемента: \n";
 	v.erase(4);
 	std::cout << v.getall();
 }
