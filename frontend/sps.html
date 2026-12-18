@@ -50,6 +50,34 @@
                 </article>
             </section>
 
+            <section id="sps-components">
+                <h2>Компоненты и потоки данных</h2>
+                <p>Упрощённая схема взаимодействия компонентов платформы роботизации:</p>
+
+                <div class="sps-flow">
+                    <article class="component-card">
+                        RPA-роботы
+                        <small>выполнение операций</small>
+                    </article>
+
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+
+                    <article class="component-card">
+                        Оркестратор
+                        <small>распределение задач</small>
+                    </article>
+
+                    <span class="flow-arrow" aria-hidden="true">→</span>
+
+                    <article class="component-card">
+                        ИИ-модели
+                        <small>обработка данных</small>
+                    </article>
+                </div>
+
+                <p class="flow-note">Поток данных: заявка → оркестратор → робот / ИИ-модель → мониторинг.</p>
+            </section>
+
             <section>
                 <h2>Реестр компонентов</h2>
                 <article>

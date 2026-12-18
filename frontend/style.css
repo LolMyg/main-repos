@@ -33,6 +33,14 @@ body {
     background-color: #1ba11a;
 }
 
+.sps-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
 .page {
     display: grid;
     grid-template-areas:
@@ -52,7 +60,86 @@ body {
 }
 
 .card {
+    position: relative;
+    overflow: hidden;
     border-radius: 20px;
+    color: #222;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+    will-change: transform;
+    animation: fadeIn 0.5s ease backwards;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.card img {
+    border-radius: 12px;
+}
+
+.component-card {
+    flex: 1 1 180px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #23ae28 0%, #28802f 100%);
+    color: #1b3b2b;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.20);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.component-card:nth-of-type(1) { animation-delay: 0.10s; }
+.component-card:nth-of-type(2) { animation-delay: 0.20s; }
+.component-card:nth-of-type(3) { animation-delay: 0.30s; }
+
+.component-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.30);
+}
+
+.component-card small {
+    display: block;
+    margin-top: 8px;
+    color: #145a32;
+}
+
+.flow-arrow {
+    font-size: 2rem;
+    color: #f1c40f;
+    animation: arrowPulse 1.4s ease-in-out infinite;
+}
+
+.flow-note {
+    margin-top: 12px;
+    color: #ffffff;
+}
+
+section,article,aside,nav,.table-wrapper {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 .logo {
@@ -60,12 +147,22 @@ body {
 }
 
 .burger {
-    display: none;
     background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: none;
     margin: 25px;
     margin-left: 5px;
     margin-right: 10px;
     height: 30px;
+    width: 30px;
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.burger.active {
+    transform: rotate(90deg);
 }
 
 .important {
@@ -137,7 +234,7 @@ body {
 }
 
 #news {
-    background-color: var(--news-background);
+    background: linear-gradient(135deg, #06769c 0%, #71bde0 100%);
     border: groove;
 }
 
@@ -176,6 +273,16 @@ ul {
     list-style-type: square;
 }
 
+a,nav a {
+    transition:
+        color 0.25s ease,
+        text-decoration-color 0.25s ease;
+}
+
+nav a:hover {
+    text-decoration-color: currentColor;
+}
+
 a:link {
     color: var(--a-link);
     text-decoration: none;
@@ -204,8 +311,8 @@ blockquote {
 }
 
 header {
+    background: linear-gradient(135deg, #145a32 0%, #2ecc71 100%);
     display: flex;
-    background-color: var(--header-background);
     margin: 0;
     padding: 10px;
     gap: 0;
@@ -217,7 +324,7 @@ header {
 }
 
 nav {
-    background-color: var(--nav-background);
+    background: linear-gradient(to right, #299054, #2ad672);
     border: groove;
     border-radius: 20px;
 }
@@ -270,21 +377,26 @@ article {
 }
 
 aside {
+    background: linear-gradient(to bottom, #299054, #2ad672);
     margin: 0;
     padding: 20px;
-    background-color: var(--second-background);
     border: groove;
     grid-area: aside;
     border-radius: 20px;
 }
 
 footer {
-    margin: 0;
-    padding: 0;
-    background-color: white;
     border: groove;
     border-color: black;
     grid-area: footer;
+    background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+    color: #ffffff;
+    padding: 12px 20px;
+}
+
+footer p {
+    margin: 0;
+    color: #ffffff;
 }
 
 form fieldset {
@@ -387,20 +499,116 @@ form textarea {
 form button[type="submit"] {
     margin-top: 14px;
     padding: 10px 22px;
-    background: #2574a8;
     color: #fff;
     border: none;
     border-radius: 6px;
     font: inherit;
     cursor: pointer;
-    transition: background 0.2s ease;
+    background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%);
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.35);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
 }
 
 form button[type="submit"]:hover {
-    background: #2980b9;
+    background: linear-gradient(135deg, #2980b9 0%, #27ae60 100%);
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(46, 204, 113, 0.45);
+    filter: brightness(1.05);
 }
 
+form button[type="submit"]::after {
+    content: " →";
+    display: inline-block;
+    margin-left: 6px;
+    transition: transform 0.2s ease;
+}
 
+form button[type="submit"]:hover::after {
+    transform: translateX(4px);
+}
+
+form button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+form button[type="submit"]:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 3px rgba(52, 152, 219, 0.45),
+        0 8px 16px rgba(46, 204, 113, 0.45);
+}
+
+.page main > section {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.page main > section:nth-child(1) { animation-delay: 0.05s; }
+.page main > section:nth-child(2) { animation-delay: 0.10s; }
+.page main > section:nth-child(3) { animation-delay: 0.15s; }
+.page main > section:nth-child(4) { animation-delay: 0.20s; }
+.page main > section:nth-child(5) { animation-delay: 0.25s; }
+
+
+.cards .card:nth-child(1) { animation-delay: 0.10s; }
+.cards .card:nth-child(2) { animation-delay: 0.20s; }
+.cards .card:nth-child(3) { animation-delay: 0.30s; }
+.cards .card:nth-child(4) { animation-delay: 0.40s; }
+
+@keyframes arrowPulse {
+    0%, 100% {
+        transform: translateX(0);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateX(6px);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes menuDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes menuItemIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 
 @media (max-width: 1023px) { /*для планшета*/
     .page {
@@ -442,6 +650,18 @@ form button[type="submit"]:hover {
         padding: 10px 12px;
     }
 
+    html {
+        font-size: 16px;
+    }
+
+    section, article {
+        padding: 10px;
+    }
+
+    aside {
+        display: none;
+    }
+
     nav {
         display: none;
     }
@@ -452,14 +672,11 @@ form button[type="submit"]:hover {
         top: 100%;
         left: 0;
         width: 30%;
+        animation: menuDrop 0.3s ease both;
     }
 
-    html {
-        font-size: 16px;
-    }
-
-    section, article {
-        padding: 10px;
+    nav.active ul li {
+        animation: menuItemIn 0.3s ease backwards;
     }
 
     nav ul {
@@ -468,7 +685,20 @@ form button[type="submit"]:hover {
         margin: 10px;
     }
 
-    aside {
-        display: none;
+    nav.active ul li:nth-child(1) { animation-delay: 0.05s; }
+    nav.active ul li:nth-child(2) { animation-delay: 0.10s; }
+    nav.active ul li:nth-child(3) { animation-delay: 0.15s; }
+    nav.active ul li:nth-child(4) { animation-delay: 0.20s; }
+    nav.active ul li:nth-child(5) { animation-delay: 0.25s; }
+    nav.active ul li:nth-child(6) { animation-delay: 0.30s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
