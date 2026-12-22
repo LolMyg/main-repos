@@ -1,9 +1,11 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
 
+/*все объекты*/
 * {
     box-sizing: border-box;
 }
 
+/*переменные*/
 :root {
     --a-link: blue;
     --a-visited: darkslateblue;
@@ -11,15 +13,14 @@
     --a-active: deepskyblue;
     --main-background: darkgreen;
     --second-background: forestgreen;
-    --header-background: seagreen;
-    --nav-background: mediumseagreen;
-    --news-background: lightblue;
 }
 
+/*размер шрифта*/
 html {
     font-size: 20px;
 }
 
+/*тело(все)*/
 body {
     font-family: Arial, sans-serif;
     font-size: 1rem;
@@ -33,14 +34,9 @@ body {
     background-color: #1ba11a;
 }
 
-.sps-flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 16px;
-}
+/*КЛАССЫ*/
 
+/*страницы*/
 .page {
     display: grid;
     grid-template-areas:
@@ -53,6 +49,28 @@ body {
     gap: 0;
 }
 
+.page main > section {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page main > section:nth-child(1) { animation-delay: 0.05s; }
+.page main > section:nth-child(2) { animation-delay: 0.10s; }
+.page main > section:nth-child(3) { animation-delay: 0.15s; }
+.page main > section:nth-child(4) { animation-delay: 0.20s; }
+.page main > section:nth-child(5) { animation-delay: 0.25s; }
+
+/*карточки*/
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -60,12 +78,13 @@ body {
 }
 
 .card {
-    position: relative;
+    flex: 1 1 180px;
     overflow: hidden;
     border-radius: 20px;
-    color: #222;
+    color: #1b3b2b;
     padding: 16px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.20);
+    background: linear-gradient(145deg, #23ae28 0%, #28802f 100%);
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease,
@@ -74,78 +93,65 @@ body {
     animation: fadeIn 0.5s ease backwards;
 }
 
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(to right, #667eea, #764ba2);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.card:hover::before {
-    opacity: 1;
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .card:hover {
+    z-index: 100;
     transform: scale(1.05);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.30);
 }
 
 .card img {
     border-radius: 12px;
 }
 
-.component-card {
-    flex: 1 1 180px;
-    padding: 16px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #23ae28 0%, #28802f 100%);
-    color: #1b3b2b;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.20);
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-    animation: fadeInUp 0.6s ease backwards;
+.cards .card:nth-child(1) { animation-delay: 0.10s; }
+.cards .card:nth-child(2) { animation-delay: 0.20s; }
+.cards .card:nth-child(3) { animation-delay: 0.30s; }
+.cards .card:nth-child(4) { animation-delay: 0.40s; }
+.cards .card:nth-child(5) { animation-delay: 0.50s; }
+
+/*таблица со стрелками в спс*/
+.sps-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
 }
 
-.component-card:nth-of-type(1) { animation-delay: 0.10s; }
-.component-card:nth-of-type(2) { animation-delay: 0.20s; }
-.component-card:nth-of-type(3) { animation-delay: 0.30s; }
+.sps-flow .card:nth-child(1) { animation-delay: 0.10s; }
+.sps-flow .card:nth-child(2) { animation-delay: 0.20s; }
+.sps-flow .card:nth-child(3) { animation-delay: 0.30s; }
+.sps-flow .card:nth-child(4) { animation-delay: 0.40s; }
+.sps-flow .card:nth-child(5) { animation-delay: 0.50s; }
 
-.component-card:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.30);
-}
-
-.component-card small {
-    display: block;
-    margin-top: 8px;
-    color: #145a32;
-}
-
+/*стрелочки в спс*/
 .flow-arrow {
     font-size: 2rem;
     color: #f1c40f;
     animation: arrowPulse 1.4s ease-in-out infinite;
 }
 
-.flow-note {
-    margin-top: 12px;
-    color: #ffffff;
+@keyframes arrowPulse {
+    0%, 100% {
+        transform: translateX(0);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateX(6px);
+        opacity: 1;
+    }
 }
 
-section,article,aside,nav,.table-wrapper {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-}
-
-.logo {
-    min-width: 250px;
-}
-
+/*бургер*/
 .burger {
     background-color: transparent;
     border: none;
@@ -165,15 +171,18 @@ section,article,aside,nav,.table-wrapper {
     transform: rotate(90deg);
 }
 
+/*выделение красным*/
 .important {
-    color: red;
+    color: rgb(180, 0, 0);
     font-weight: 800;
 }
 
+/*выделение зеленым*/
 .highlight {
     background-color: greenyellow;
 }
 
+/*таблицы спс*/
 .table-wrapper {
     overflow-x: auto;
     border-radius: 10px;
@@ -206,12 +215,6 @@ section,article,aside,nav,.table-wrapper {
     color: #fff;
 }
 
-.data-table tbody th {
-    background: #587da1;
-    font-weight: bold;
-    text-align: left;
-}
-
 .data-table tbody tr:nth-child(even) {
     background: #01930b;
 }
@@ -224,20 +227,25 @@ section,article,aside,nav,.table-wrapper {
     background: #ae1100;
 }
 
-.data-table td.status-alarm {
-    color: #000000;
-    font-weight: bold;
+/*логотип с названием страницы*/
+.logo {
+    min-width: 250px;
 }
 
-.data-table td.status-normal {
-    color: #000000;
+/*тени у блоков*/
+section,article,aside,nav,header,.table-wrapper {
+    box-shadow: 0 6px 18px #4800ff50;
 }
 
+/*id-селектор для новостей*/
 #news {
     background: linear-gradient(135deg, #06769c 0%, #71bde0 100%);
     border: groove;
 }
 
+/*ТЕГИ*/
+
+/*заголовки*/
 h1, h2, h3, h4 {
     font-family: 'Roboto', Arial;
 }
@@ -258,34 +266,33 @@ h4 {
     color: black;
 }
 
+/*картинки*/
 img {
     display: block;
     max-width: 100%;
     height: auto;
 }
 
+/*абзац*/
 p {
     text-align: justify;
     line-height: 1.5;
 }
 
+/*список*/
 ul {
     list-style-type: square;
 }
 
-a,nav a {
+/*ссылки*/
+a {
     transition:
         color 0.25s ease,
         text-decoration-color 0.25s ease;
 }
 
-nav a:hover {
-    text-decoration-color: currentColor;
-}
-
 a:link {
     color: var(--a-link);
-    text-decoration: none;
 }
 
 a:visited {
@@ -301,29 +308,9 @@ a:active {
     color: var(--a-active);
 }
 
-blockquote {
-    color: lightgreen;
-    font-style:italic;
-    margin: 0;
-    padding: 10px;
-    border: groove;
-    background-color: var(--second-background);
-}
-
-header {
-    background: linear-gradient(135deg, #145a32 0%, #2ecc71 100%);
-    display: flex;
-    margin: 0;
-    padding: 10px;
-    gap: 0;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    grid-area: header;
-    border-bottom: 2px white solid;
-}
-
+/*панель навигации*/
 nav {
+    z-index: 101;
     background: linear-gradient(to right, #299054, #2ad672);
     border: groove;
     border-radius: 20px;
@@ -336,6 +323,10 @@ nav ul {
     margin: 35px;
     padding: 0;
     justify-content: center;
+}
+
+nav a:link {
+    color: var(--a-link);
 }
 
 nav a:visited {
@@ -351,46 +342,57 @@ nav a:active {
     color: var(--a-active);
 }
 
+/*верхняя панель*/
+header {
+    z-index: 100;
+    background: linear-gradient(135deg, #145a32 0%, #2ecc71 100%);
+    display: flex;
+    padding: 10px;
+    position: sticky;
+    grid-area: header;
+    border-bottom: groove;
+}
+
+/*главная часть страницы*/
 main {
     margin: 10px;
     padding: 10px;
     grid-area: main;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 20px;
 }
 
+/*секия*/
 section {
-    margin: 0;
     padding: 20px;
     background-color: var(--main-background);
     border: groove;
     border-radius: 20px;
 }
 
+/*контент*/
 article {
-    margin: 0;
     padding: 20px;
     background-color: var(--second-background);
     border: groove;
     border-radius: 20px;
 }
 
+/*дополнительный контент*/
 aside {
-    background: linear-gradient(to bottom, #299054, #2ad672);
-    margin: 0;
+    background: linear-gradient(to bottom, #2ecc71, #145a32);
     padding: 20px;
     border: groove;
     grid-area: aside;
     border-radius: 20px;
 }
 
+/*подвал*/
 footer {
     border: groove;
-    border-color: black;
     grid-area: footer;
     background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
-    color: #ffffff;
     padding: 12px 20px;
 }
 
@@ -399,23 +401,31 @@ footer p {
     color: #ffffff;
 }
 
+/*цитата*/
+blockquote {
+    color: lightgreen;
+    font-style:italic;
+    margin: 0;
+    padding: 10px;
+    border: groove;
+    background-color: var(--second-background);
+}
+
+/*формы*/
 form fieldset {
     border: 2px solid #a5c8a5;
     border-radius: 10px;
     padding: 15px 18px;
-    margin: 0;
 }
 
 form legend {
     padding: 0 8px;
     font-weight: bold;
-    color: #fff;
 }
 
 form label {
     display: block;
     margin: 12px 0 6px;
-    color: #fff;
 }
 
 form label.checkbox-label, form .radio-group label {
@@ -438,15 +448,7 @@ form .radio-group {
     margin: 4px 0 6px;
 }
 
-form input[type="text"],
-form input[type="email"],
-form input[type="number"],
-form input[type="password"],
-form input[type="search"],
-form input[type="url"],
-form input[type="tel"],
-form select,
-form textarea {
+form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
     width: 100%;
     padding: 8px 10px;
     border: 2px solid #b8c8b8;
@@ -457,35 +459,17 @@ form textarea {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-form input[type="text"]:hover:not(:disabled),
-form input[type="email"]:hover:not(:disabled),
-form input[type="number"]:hover:not(:disabled),
-form input[type="password"]:hover:not(:disabled),
-form input[type="search"]:hover:not(:disabled),
-form input[type="url"]:hover:not(:disabled),
-form input[type="tel"]:hover:not(:disabled),
-form select:hover:not(:disabled),
-form textarea:hover:not(:disabled) {
+form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):hover:not(:disabled) {
     border-color: #7a9b7a;
 }
 
-form input[type="text"]:focus,
-form input[type="email"]:focus,
-form input[type="number"]:focus,
-form input[type="password"]:focus,
-form input[type="search"]:focus,
-form input[type="url"]:focus,
-form input[type="tel"]:focus,
-form select:focus,
-form textarea:focus {
+form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea):focus {
     outline: none;
     border-color: #3498db;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.35);
 }
 
-form input:disabled,
-form select:disabled,
-form textarea:disabled {
+form :is(input, select, textarea):disabled {
     background: #e9e9e9;
     color: #888;
     cursor: not-allowed;
@@ -516,7 +500,6 @@ form button[type="submit"]:hover {
     background: linear-gradient(135deg, #2980b9 0%, #27ae60 100%);
     transform: scale(1.03);
     box-shadow: 0 8px 16px rgba(46, 204, 113, 0.45);
-    filter: brightness(1.05);
 }
 
 form button[type="submit"]::after {
@@ -541,76 +524,9 @@ form button[type="submit"]:focus-visible {
         0 8px 16px rgba(46, 204, 113, 0.45);
 }
 
-.page main > section {
-    animation: fadeInUp 0.6s ease backwards;
-}
-
-.page main > section:nth-child(1) { animation-delay: 0.05s; }
-.page main > section:nth-child(2) { animation-delay: 0.10s; }
-.page main > section:nth-child(3) { animation-delay: 0.15s; }
-.page main > section:nth-child(4) { animation-delay: 0.20s; }
-.page main > section:nth-child(5) { animation-delay: 0.25s; }
-
-
-.cards .card:nth-child(1) { animation-delay: 0.10s; }
-.cards .card:nth-child(2) { animation-delay: 0.20s; }
-.cards .card:nth-child(3) { animation-delay: 0.30s; }
-.cards .card:nth-child(4) { animation-delay: 0.40s; }
-
-@keyframes arrowPulse {
-    0%, 100% {
-        transform: translateX(0);
-        opacity: 0.7;
-    }
-    50% {
-        transform: translateX(6px);
-        opacity: 1;
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes menuDrop {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes menuItemIn {
-    from {
-        opacity: 0;
-        transform: translateX(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@media (max-width: 1023px) { /*для планшета*/
+/*для планшета*/
+@media (max-width: 1023px) {
+    /*блоки в два столбца*/
     .page {
         grid-template-columns: 200px 1fr;
         grid-template-areas:
@@ -624,7 +540,14 @@ form button[type="submit"]:focus-visible {
     }
 }
 
-@media (max-width: 767px) { /*для телефона*/
+/*для телефона*/
+@media (max-width: 767px) {
+    /*уменьшение шрифта*/
+     html {
+        font-size: 16px;
+    }
+
+    /*блоки в один столбец*/
     .page {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -633,50 +556,39 @@ form button[type="submit"]:focus-visible {
             "footer";
     }
 
+    /*карточки в один столбец*/
     .cards {
         grid-template-columns: 1fr;
     }
 
-    .burger {
-        display: block;
-    }
-
+    /*уменьшение таблиц в спс*/
     .data-table th, .data-table td {
         padding: 8px 6px;
         font-size: 0.85rem;
     }
 
+    /*уменьшение форм*/
     form fieldset {
         padding: 10px 12px;
     }
 
-    html {
-        font-size: 16px;
-    }
-
+    /*уменьшение блоков*/
     section, article {
         padding: 10px;
     }
 
+    /*удаление столбца с дополнительной информацией*/
     aside {
         display: none;
     }
 
+    /*плашка навигации с бурегром*/
+    .burger {
+        display: block;
+    }
+
     nav {
         display: none;
-    }
-
-    nav.active {
-        display: block;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 30%;
-        animation: menuDrop 0.3s ease both;
-    }
-
-    nav.active ul li {
-        animation: menuItemIn 0.3s ease backwards;
     }
 
     nav ul {
@@ -685,20 +597,47 @@ form button[type="submit"]:focus-visible {
         margin: 10px;
     }
 
+    nav.active {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 30%;
+        animation: menuOut 0.3s ease both;
+    }
+
+    /*анимация выпадения меню*/
+    @keyframes menuOut {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    nav.active ul li {
+        animation: menuIn 0.3s ease backwards;
+    }
+
+    /*анимация сворачивания меню*/
+    @keyframes menuIn {
+        from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
     nav.active ul li:nth-child(1) { animation-delay: 0.05s; }
     nav.active ul li:nth-child(2) { animation-delay: 0.10s; }
     nav.active ul li:nth-child(3) { animation-delay: 0.15s; }
     nav.active ul li:nth-child(4) { animation-delay: 0.20s; }
     nav.active ul li:nth-child(5) { animation-delay: 0.25s; }
     nav.active ul li:nth-child(6) { animation-delay: 0.30s; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
 }
