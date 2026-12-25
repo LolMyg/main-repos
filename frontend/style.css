@@ -102,6 +102,12 @@ body {
     }
 }
 
+.cards .card:nth-child(1) { animation-delay: 0.25s; }
+.cards .card:nth-child(2) { animation-delay: 0.30s; }
+.cards .card:nth-child(3) { animation-delay: 0.35s; }
+.cards .card:nth-child(4) { animation-delay: 0.40s; }
+.cards .card:nth-child(5) { animation-delay: 0.45s; }
+
 .card:hover {
     z-index: 100;
     transform: scale(1.05);
@@ -111,12 +117,6 @@ body {
 .card img {
     border-radius: 12px;
 }
-
-.cards .card:nth-child(1) { animation-delay: 0.10s; }
-.cards .card:nth-child(2) { animation-delay: 0.20s; }
-.cards .card:nth-child(3) { animation-delay: 0.30s; }
-.cards .card:nth-child(4) { animation-delay: 0.40s; }
-.cards .card:nth-child(5) { animation-delay: 0.50s; }
 
 /*таблица со стрелками в спс*/
 .sps-flow {
@@ -232,9 +232,9 @@ body {
     min-width: 250px;
 }
 
-/*тени у блоков*/
-section,article,aside,nav,header,.table-wrapper {
-    box-shadow: 0 6px 18px #4800ff50;
+/*тени у блоков (подсветка)*/
+section,article,aside,nav,header,.table-wrapper,.card {
+    box-shadow: 0 6px 18px #00fff780;
 }
 
 /*id-селектор для новостей*/
