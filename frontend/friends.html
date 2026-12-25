@@ -47,6 +47,16 @@
 						Любит фильмы <img src="images/movie.png" alt="Фильмы" width="50" height="50" />
 					</article>
 				</div>
+
+				<button type="button" id="add-friend-btn" class="btn" aria-expanded="false" aria-controls="add-friend-form">Добавить друга</button>
+
+				<form id="add-friend-form" class="inline-form is-hidden" novalidate>
+					<label for="friend-name">Имя друга:</label>
+					<input type="text" id="friend-name" name="friend-name" required minlength="2" maxlength="50" placeholder="Например, Саша">
+					<span class="form-error" id="friend-name-error" role="alert"></span>
+					<button type="submit">Подтвердить</button>
+				</form>
+
 			</section>
 
 			<section>
@@ -83,9 +93,6 @@
 				</article>
 			</section>
 
-			<section>
-				<img src="images/gnome.svg" alt="Гном" width="100" height="100"> 
-			</section>
 		</main>
 
 		<aside>

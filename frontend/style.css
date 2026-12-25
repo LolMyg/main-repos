@@ -53,6 +53,10 @@ body {
     animation: fadeInUp 0.6s ease backwards;
 }
 
+.page > * {
+    min-width: 0;
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -237,6 +241,319 @@ section,article,aside,nav,header,.table-wrapper,.card {
     box-shadow: 0 6px 18px #00fff780;
 }
 
+/*спрятать*/
+.is-hidden {
+    display: none !important;
+}
+
+/*кнопки*/
+.btn {
+    display: inline-block;
+    margin: 12px 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    box-shadow: 0 4px 10px rgba(46, 204, 113, 0.35);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.45);
+}
+
+/*модальное окно*/
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+}
+
+.modal.visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal__content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #333;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal__close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal__close:hover {
+    color: #000;
+}
+
+/*ошибки и успех форм*/
+.form-error {
+    display: inline-block;
+    margin: 4px 0 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #ffe0e0;
+    color: #b00020;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-error:empty {
+    display: none;
+}
+
+.form-success {
+    margin: 10px 0 0;
+    color: #0a7d2c;
+    font-weight: 700;
+}
+
+.form-success:empty {
+    display: none;
+}
+
+/*inline-форма добавления друга*/
+.inline-form {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.inline-form label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.inline-form input {
+    max-width: 320px;
+}
+
+/*галерея*/
+.gallery {
+    margin: 0 0 12px;
+}
+
+#gallery-main {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    background: rgba(0, 0, 0, 0.25);
+    margin: 0 auto 12px;
+    border-radius: 12px;
+}
+
+.gallery-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gallery-thumb {
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.gallery-thumb img {
+    display: block;
+    width: 110px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.gallery-thumb:hover {
+    transform: scale(1.05);
+}
+
+.gallery-thumb.is-active {
+    border-color: #f1c40f;
+}
+
+/*Слайдер*/
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider__viewport {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+}
+
+.slider__viewport img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    object-position: center;
+    background: rgba(0, 0, 0, 0.25);
+    margin: 0 auto 8px;
+    border-radius: 12px;
+}
+
+.slider__viewport figcaption {
+    font-weight: 700;
+}
+
+.slider__btn {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.slider__btn:hover {
+    transform: scale(1.08);
+}
+
+.slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.slider__dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.5);
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.slider__dot.is-active {
+    background: #f1c40f;
+    transform: scale(1.2);
+}
+
+/*фильтр реестра компонентов*/
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.filter-controls label {
+    margin: 0;
+    font-weight: 700;
+}
+
+#component-filter {
+    max-width: 320px;
+    padding: 8px 10px;
+    border: 2px solid #b8c8b8;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+    color: #333;
+}
+
+.filter-count {
+    font-weight: 700;
+}
+
+/*Часы*/
+.clock {
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/*кнопка темы*/
+.theme-toggle {
+    align-self: center;
+    margin-right: 10px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.25);
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: scale(1.03);
+}
+
 /*id-селектор для новостей*/
 #news {
     background: linear-gradient(135deg, #06769c 0%, #71bde0 100%);
@@ -351,6 +668,10 @@ header {
     position: sticky;
     grid-area: header;
     border-bottom: groove;
+}
+
+header > * {
+    min-width: 0;
 }
 
 /*главная часть страницы*/
@@ -524,6 +845,162 @@ form button[type="submit"]:focus-visible {
         0 8px 16px rgba(46, 204, 113, 0.45);
 }
 
+/*темная тема*/
+body.dark-theme {
+    background-color: #06140b;
+    background-image: none;
+    color: #d9e6dc;
+}
+
+body.dark-theme section {
+    background-color: #10301c;
+}
+
+body.dark-theme article {
+    background-color: #174026;
+}
+
+body.dark-theme aside {
+    background: linear-gradient(to bottom, #1f5c36, #0d2a18);
+}
+
+body.dark-theme header {
+    background: linear-gradient(135deg, #0a2a18 0%, #1f7a45 100%);
+}
+
+body.dark-theme footer {
+    background: linear-gradient(135deg, #0f1a24 0%, #24525c 100%);
+}
+
+body.dark-theme nav {
+    background: linear-gradient(to right, #14532d, #1f8a4c);
+}
+
+body.dark-theme .card {
+    background: linear-gradient(145deg, #1a5c2a 0%, #143f20 100%);
+    color: #e6f2e8;
+}
+
+body.dark-theme h2 {
+    color: #8ec5ff;
+}
+
+body.dark-theme h3 {
+    color: #ff9e9e;
+}
+
+body.dark-theme h4 {
+    color: #e6e6e6;
+}
+
+body.dark-theme .data-table {
+    background: #0e3a1c;
+    color: #e0e0e0;
+}
+
+body.dark-theme .data-table thead th {
+    background: #1c2b38;
+}
+
+body.dark-theme .data-table tbody tr:nth-child(even) {
+    background: #0b2e16;
+}
+
+body.dark-theme .data-table tbody tr:hover {
+    background: #1d4a2a;
+}
+
+body.dark-theme .data-table th,
+body.dark-theme .data-table td {
+    border-color: #2d5a3a;
+}
+
+body.dark-theme .data-table caption {
+    color: #cfd8dc;
+}
+
+body.dark-theme #news {
+    background: linear-gradient(135deg, #05405a 0%, #2a6b85 100%);
+}
+
+body.dark-theme blockquote {
+    background-color: #174026;
+    color: #b9e6c4;
+}
+
+body.dark-theme .highlight {
+    background-color: #2e5c1a;
+    color: #f0fff0;
+}
+
+body.dark-theme form fieldset {
+    border-color: #2d5a3a;
+}
+
+body.dark-theme form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+    background: #10241a;
+    color: #e6f2e8;
+    border-color: #2d5a3a;
+}
+
+body.dark-theme form :is(input, select, textarea):disabled {
+    background: #1c2a22;
+    color: #7f8c85;
+}
+
+body.dark-theme form .radio-group {
+    color: #d9e6dc;
+}
+
+body.dark-theme a:link {
+    color: #7fb3ff;
+}
+
+body.dark-theme a:visited {
+    color: #b39ddb;
+}
+
+body.dark-theme a:hover {
+    color: #a7c7ff;
+}
+
+body.dark-theme nav a:link,
+body.dark-theme nav a:visited {
+    color: #cfe8ff;
+}
+
+body.dark-theme nav a:hover {
+    color: #ffffff;
+}
+
+body.dark-theme footer p {
+    color: #d9e6dc;
+}
+
+body.dark-theme .modal__content {
+    background: #10301c;
+    color: #e6f2e8;
+}
+
+body.dark-theme .form-error {
+    background: #4a1111;
+    color: #ffb3b3;
+}
+
+body.dark-theme .form-success {
+    color: #8ff0a8;
+}
+
+body.dark-theme .filter-count {
+    color: #e6f2e8;
+}
+
+body.dark-theme #component-filter {
+    background: #10241a;
+    color: #e6f2e8;
+    border-color: #2d5a3a;
+}
+
 /*для планшета*/
 @media (max-width: 1023px) {
     /*блоки в два столбца*/
@@ -535,8 +1012,24 @@ form button[type="submit"]:focus-visible {
             "footer footer";
     }
 
+    .logo {
+        min-width: 200px;
+    }
+
+    nav {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
     nav ul {
-        gap: 20px;
+        gap: 10px;
+        margin: 10px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header {
+        flex-wrap: wrap;
     }
 }
 

@@ -76,11 +76,39 @@
                 </div>
 
                 <p>Поток данных: заявка → оркестратор → робот / ИИ-модель → мониторинг.</p>
+
+                <button type="button" id="toggle-infra" class="btn" aria-expanded="false" aria-controls="infra-layer">Показать инфраструктурный слой</button>
+
+                <div id="infra-layer" class="is-hidden">
+                    <h3>Инфраструктурный слой</h3>
+                    <div class="cards">
+                        <article class="card">Серверы и виртуализация — размещение оркестратора и RPA-роботов</article>
+                        <article class="card">Сеть и балансировка — маршрутизация запросов между сервисами</article>
+                        <article class="card">Хранилища данных — логи, телеметрия, результаты обработки</article>
+                        <article class="card">Мониторинг — сбор метрик и оповещения об инцидентах</article>
+                    </div>
+                </div>
+
             </section>
 
             <section>
                 <h2>Реестр компонентов</h2>
                 <article>
+
+                    <div class="filter-controls">
+                        <label for="component-filter">Фильтр по технологии:</label>
+                        <select id="component-filter">
+                            <option value="all">Все технологии</option>
+                            <option value="rpa">Robotic Process Automation</option>
+                            <option value="lowcode">Low-code</option>
+                            <option value="ml">Machine Learning, NLP</option>
+                            <option value="orchestration">Оркестрация процессов</option>
+                            <option value="integration">REST, gRPC, очереди</option>
+                            <option value="bi">BI, дашборды</option>
+                        </select>
+                        <span id="filter-count" class="filter-count"></span>
+                    </div>
+
                     <div class="table-wrapper">
                         <table class="data-table">
                             <caption>Компоненты платформы роботизации</caption>
@@ -91,33 +119,33 @@
                                     <th scope="col">Технология</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr>
+                            <tbody id="components-tbody">
+                                <tr data-tech="rpa">
                                     <td>RPA-роботы</td>
                                     <td>Выполнение повторяющихся операций в интерфейсах бизнес-систем</td>
                                     <td>Robotic Process Automation</td>
                                 </tr>
-                                <tr>
+                                <tr data-tech="lowcode">
                                     <td>Low-code платформа</td>
                                     <td>Визуальная сборка сценариев автоматизации из готовых блоков</td>
                                     <td>Low-code</td>
                                 </tr>
-                                <tr>
+                                <tr data-tech="ml">
                                     <td>ИИ-модели обработки данных</td>
                                     <td>Распознавание текста, классификация обращений, извлечение сущностей</td>
                                     <td>Machine Learning, NLP</td>
                                 </tr>
-                                <tr>
+                                <tr data-tech="orchestration">
                                     <td>Оркестратор роботов</td>
                                     <td>Распределение задач между роботами, контроль состояния, перезапуск при сбоях</td>
                                     <td>Оркестрация процессов</td>
                                 </tr>
-                                <tr>
+                                <tr data-tech="integration">
                                     <td>Интеграционный слой</td>
                                     <td>Коннекторы к CRM, ERP, базам данных и внешним API</td>
                                     <td>REST, gRPC, очереди</td>
                                 </tr>
-                                <tr>
+                                <tr data-tech="bi">
                                     <td>Мониторинг и аналитика</td>
                                     <td>Панель управления: задачи роботов, ошибки, экономия времени</td>
                                     <td>BI, дашборды</td>
